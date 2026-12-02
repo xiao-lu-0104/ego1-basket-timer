@@ -7,6 +7,7 @@ module seg #(
     input rst_n,
     input [WIDTH-1:0] data_in,    // 要显示的数值
     input enable,                 // 报警状态（用于控制数码管闪烁）
+    input blank,                  // 整屏消隐（高有效），用于时间到 0 后闪烁显示
     
     output reg [SEG_NUM-1:0] sm_wei, // 位选 (低电平有效，如 4'b1110 亮第一位)
     output reg [7:0] sm_duan         // 段选 (a,b,c,d,e,f,g,dp)
@@ -57,7 +58,9 @@ module seg #(
 
         sm_wei = ~(1'b1 << scan_idx); 
 
-        if (enable && scan_cnt[13]) begin 
+        if (blank) begin
+            sm_duan = 8'b00000000;      // 整屏熄灭（闪烁的灭阶段）
+        end else if (enable && scan_cnt[13]) begin 
             sm_duan = 8'b00000000; 
         end else begin
             sm_duan = seg_code; 
