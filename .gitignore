@@ -1,0 +1,27 @@
+# Vivado 生成目录
+basket_timer.runs/
+basket_timer.sim/
+basket_timer.ip_user_files/
+basket_timer.hw/
+basket_timer.ioplanning/
+basket_timer.cache/
+basket_timer.srcs/utils_1/
+.Xil/
+*.Xil/
+
+# 日志 / 报告 / 检查点 / 比特流
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.rpt
+*.rpx
+*.dcp
+*.bit
+*.vdi
+*.backup.*
+
+# 系统文件
+.DS_Store
+Thumbs.db
